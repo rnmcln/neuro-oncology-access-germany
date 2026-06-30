@@ -1,0 +1,54 @@
+{
+ "results": {
+  "D1 Specialist (neuro-onc, n=66)": {
+   "mean": 25.8,
+   "median": 20.8,
+   "w25": 56.5,
+   "w50": 86.4,
+   "w75": 97.3,
+   "w100": 99.5,
+   "gini": 0.44,
+   "base_beyond50": 13.6,
+   "max_loo_pp": 2.8
+  },
+  "D2 Precision (ZPM/DNPM, n=29)": {
+   "mean": 39.4,
+   "median": 32.4,
+   "w25": 40.6,
+   "w50": 69.1,
+   "w75": 87.0,
+   "w100": 94.9,
+   "gini": 0.436,
+   "base_beyond50": 30.9,
+   "max_loo_pp": 6.0,
+   "extra_vs_d1": 13.9,
+   "cond_reach_50": 79.5
+  },
+  "D3 Dedicated RS platforms (n=16)": {
+   "mean": 66.2,
+   "median": 55.2,
+   "w25": 28.5,
+   "w50": 46.2,
+   "w75": 62.4,
+   "w100": 76.7,
+   "gini": 0.442,
+   "base_beyond50": 53.8,
+   "max_loo_pp": 6.0,
+   "extra_vs_d1": 41.4,
+   "cond_reach_50": 51.7
+  },
+  "D4 Proton (n=4)": {
+   "mean": 139.0,
+   "median": 122.4,
+   "w25": 7.7,
+   "w50": 17.7,
+   "w75": 31.4,
+   "w100": 42.6,
+   "gini": 0.377,
+   "base_beyond50": 82.3,
+   "max_loo_pp": 10.2,
+   "extra_vs_d1": 113.3,
+   "cond_reach_50": 20.2
+  }
+ }
+}

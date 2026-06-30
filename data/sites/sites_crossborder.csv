@@ -1,0 +1,12 @@
+lat,lon,loc,capability
+47.536,8.223,Villigen PSI (CH proton),proton
+46.066,11.119,Trento APSS (IT proton),proton
+50.029,19.91,Krakow CCB (PL proton),proton
+50.128,14.464,Prague PTC (CZ proton),proton
+47.816,16.23,Wien MedAustron-ish? (AT),proton
+47.377,8.55,Zuerich GK (CH),radiosurgery
+47.5596,7.5886,Basel (CH),radiosurgery
+47.26,11.39,Innsbruck (AT),radiosurgery
+47.809,13.04,Salzburg (AT),radiosurgery
+53.24,6.54,Groningen (NL proton),proton
+48.583,7.746,Strasbourg (FR),radiosurgery

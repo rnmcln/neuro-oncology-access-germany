@@ -1,0 +1,17 @@
+lat,lon,loc,device,dedicated_cranial
+51.3375,6.568,Krefeld GK,GammaKnife,yes
+52.3853,9.71,Hannover GK,GammaKnife,yes
+50.7765,6.0445,Aachen GK (RWTH),GammaKnife,yes
+50.093,8.63,Frankfurt GK,GammaKnife,yes
+48.11,11.47,Muenchen CK (ERCM/Grosshadern),CyberKnife,no
+53.59,9.98,Hamburg CK,CyberKnife,no
+51.5713,8.1063,Soest CK,CyberKnife,no
+53.796,12.173,Guestrow CK,CyberKnife,no
+52.5266,13.3767,Berlin CK (Charite),CyberKnife,no
+50.937,6.96,Koeln CK,CyberKnife,no
+50.999,11.056,Erfurt CK (HELIOS),CyberKnife,no
+50.11,8.68,Frankfurt CK,CyberKnife,no
+52.524,7.317,Lingen ZAP-X (St Bonifatius),ZAP-X,yes
+48.11,11.47,Muenchen ZAP-X (ERCM),ZAP-X,yes
+49.472,11.078,Nuernberg ZAP-X (Nordstrahl),ZAP-X,yes
+51.449,6.993,Essen ZAP-X (Alfried Krupp),ZAP-X,yes
