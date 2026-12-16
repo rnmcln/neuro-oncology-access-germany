@@ -1,5 +1,11 @@
 # Spatial accessibility of specialised neuro-oncology infrastructure in Germany: reproducibility repository
 
+> **Revision of archived estimates, December 2026.** The June 2026 matrices describe the original list of modelled locations. See the [facility inventory audit](docs/facility-inventory-audit.md) for known coverage gaps. The national paired results and threshold-specific site-loss scenarios can be regenerated directly from the archive:
+>
+> `python code/reanalyse_archive.py --output /tmp/paired_coverage.json`
+>
+> The [archived reanalysis results](data/derived/paired_coverage.json) report counts out of 50,000 population-proportional draws (29,144 distinct cells). Joint cells are ordered both within reach, certified reference only, advanced destination only, neither. D3 removal groups equal coordinates and follows first occurrence in the domestic site list. D4 follows the domestic proton site list. The [coverage figure](figures/coverage_archived.svg) shows the three retained scenarios. Fresh routing and a geographic mismatch map require the original grid and a dated, reconciled inventory. The following sections describe the original release and its input-dependent workflow.
+
 This repository contains the data, code and figures needed to reproduce the analysis. The manuscript is not included here; `SUMMARY.md` gives a short description of the study and its findings.
 
 ## Contents
