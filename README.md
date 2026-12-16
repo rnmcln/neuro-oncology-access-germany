@@ -1,5 +1,7 @@
 # Spatial accessibility of specialised neuro-oncology infrastructure in Germany: reproducibility repository
 
+**Reproducibility archive, version 1.0.0:** [10.5281/zenodo.25264055](https://doi.org/10.5281/zenodo.25264055).
+
 > **Revision of archived estimates, December 2026.** The June 2026 matrices describe the original list of modelled locations. See the [facility inventory audit](docs/facility-inventory-audit.md) for known coverage gaps. The national paired results and threshold-specific site-loss scenarios can be regenerated directly from the archive:
 >
 > `python code/reanalyse_archive.py --output /tmp/paired_coverage.json`
