@@ -7,4 +7,3 @@ pyproj>=3.6
 scipy>=1.11
 matplotlib>=3.8
 requests>=2.31
-polyline>=2.0

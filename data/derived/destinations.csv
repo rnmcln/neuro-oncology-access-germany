@@ -1,7 +1,7 @@
 site_id,name,city,street,zip,state,country,group,university,lat,lon,certificate_types,address_note
 NOZ-M-034-O,"Universitätsklinikum Giessen und Marburg GmbH, Standort Marburg",Marburg,Baldingerstraße,35043,Hessen,Deutschland,certified,True,50.81614,8.80697,"{""DKG"":""2029-03-03""}",
 NOZ-M-044-O,Universitätsklinikum Münster,Münster,"Albert-Schweitzer-Campus 1, Geb. A1",48149,Nordrhein-Westfalen,Deutschland,certified,True,51.96093,7.59664,"{""DKG"":""2028-11-04""}",
-NOZ-M-001-1-O,Charité - Campus Mitte,Berlin,Augustenburger Platz 1,13353,Berlin,Deutschland,certified,True,52.5429903,13.3466567,"{""ECC"":""2028-11-10"",""DKG"":""2028-11-10""}","OncoMap address: Charitéplatz 1, 10117 Berlin; neurosurgical department used"
+NOZ-M-001-1-O,Charité - Campus Mitte,Berlin,Augustenburger Platz 1,13353,Berlin,Deutschland,certified,True,52.5429903,13.3466567,"{""ECC"":""2028-11-10"",""DKG"":""2028-11-10""}","Charité neurosurgery, Campus Virchow-Klinikum (OncoMap address: Charitéplatz 1, 10117 Berlin); geocoded with Nominatim 2026-12-20"
 NOZ-M-045-O,Universitätsklinikum Regensburg,Regensburg,Franz-Josef-Strauss-Allee 11,93053,Bayern,Deutschland,certified,True,48.98784,12.09033,"{""DKG"":""2030-01-27""}",
 NOZ-M-001-2-O,Charité - Campus Benjamin-Franklin,Berlin,Hindenburgdamm 30,12203,Berlin,Deutschland,certified,True,52.44219,13.32175,"{""ECC"":""2028-11-10"",""DKG"":""2028-11-10""}",
 NOZ-M-003-O,CCC Tübingen-Stuttgart am Universitätsklinikum Tübingen,Tübingen,Hoppe-Seyler-Straße 3,72076,Baden-Württemberg,Deutschland,certified,True,48.52997,9.03739,"{""DKG"":""2028-03-28""}",
@@ -29,7 +29,7 @@ NOZ-M-064-O,Universitätsklinikum Schleswig-Holstein Campus Kiel,Kiel,"Arnold-He
 NOZ-M-078-O,"Klinikum Chemnitz, Standort Flemmingstraße",Chemnitz,Flemmingstraße 2,09116,Sachsen,Deutschland,certified,False,50.84629,12.88657,"{""DKG"":""2027-05-11""}",
 NOZ-M-093-O,Universitätsmedizin der Johannes Gutenberg - Universität Mainz,Mainz,Langenbeckstraße 1,55131,Rheinland-Pfalz,Deutschland,certified,True,49.99424,8.25779,"{""DKG"":""2028-06-01""}",
 NOZ-M-021-O,Helios Klinikum Erfurt,Erfurt,Nordhäuser Str. 74,99089,Thüringen,Deutschland,certified,False,50.99413,11.01163,"{""DKG"":""2028-09-29""}",
-NOZ-M-049-O,Universitätsklinikum Ulm,Günzburg,Ludwig-Heilmeyer-Straße 2,89312,Baden-Württemberg,Deutschland,certified,True,48.4594503,10.2912,"{""DKG"":""2028-03-30""}","OncoMap address: Albert-Einstein-Allee 23, 89081 Ulm; neurosurgical department used"
+NOZ-M-049-O,Universitätsklinikum Ulm,Günzburg,Ludwig-Heilmeyer-Straße 2,89312,Bayern,Deutschland,certified,True,48.4594503,10.2912,"{""DKG"":""2028-03-30""}","Neurosurgical department of Ulm University at Bezirkskrankenhaus Günzburg (OncoMap address: Albert-Einstein-Allee 23, 89081 Ulm); geocoded with Nominatim 2026-12-20"
 NOZ-M-097-O,Kantonsspital Aarau,Aarau,Tellstrasse 25,CH-5001,,Schweiz,crossborder,False,47.38807,8.06048,"{""ECC"":""2028-10-27"",""DKG"":""2028-10-27""}",
 NOZ-M-060-O,LMU Klinikum,München,Marchioninistraße 15,81377,Bayern,Deutschland,certified,True,48.10992,11.46772,"{""ECC"":""2029-03-19"",""DKG"":""2029-03-19""}",
 NOZ-M-102-O,Inselspital Bern,Bern,Freiburgstrasse,CH-3010,,Schweiz,crossborder,False,46.94713,7.42364,"{""ECC"":""2029-05-18"",""DKG"":""2029-05-18""}",

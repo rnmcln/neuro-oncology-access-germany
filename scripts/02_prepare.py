@@ -45,6 +45,10 @@ r20 = rate.copy(); r20[:2] = 0                    # ages >= 20 (primary)
 g["exp_cases_20plus"] = A @ r20
 r70 = rate.copy(); r70[:7] = 0
 g["exp_cases_70plus"] = A @ r70
+r2049 = np.zeros_like(rate); r2049[2:5] = rate[2:5]    # ages 20-49
+g["exp_cases_20_49"] = A @ r2049
+r5069 = np.zeros_like(rate); r5069[5:7] = rate[5:7]    # ages 50-69
+g["exp_cases_50_69"] = A @ r5069
 pd.DataFrame({"age_group": AGE_GROUPS, "annual_cases": cases_band.values,
               "census_population": A.sum(0), "rate_per_100k": rate * 1e5}
              ).to_csv(DER / "age_specific_rates.csv", index=False)
@@ -70,7 +74,7 @@ krs.to_file(DER / "krs_3035.gpkg")
 lan = gpd.read_file(EXT / "DE_VG250.gpkg", layer="vg250_lan")
 lan[lan.GF == 4].to_crs(3035).to_file(DER / "lan_3035.gpkg")
 g[["GITTER_ID_1km", "x_mp_1km", "y_mp_1km", "lon", "lat", "Einwohner", "exp_cases", "exp_cases_20plus", "exp_cases_70plus",
-   "krs_ags", "krs_name", "krs_type", "land_code", "land"]].to_csv(DER / "grid.csv.gz", index=False)
+   "exp_cases_20_49", "exp_cases_50_69", "krs_ags", "krs_name", "krs_type", "land_code", "land"]].to_csv(DER / "grid.csv.gz", index=False)
 
 # ---- destinations ------------------------------------------------------------
 n = pd.read_csv(RAW / "oncomap_neuroonkologie_dbstate_20261215.csv", dtype={"zip": str})
@@ -90,6 +94,6 @@ d["address_note"] = ""
 for sid, r in ov.iterrows():
     j = d.index[d.site_id == sid][0]
     d.loc[j, "address_note"] = r.note
-    d.loc[j, ["lat", "lon", "street", "zip", "city"]] = [r.lat, r.lon, r.street, r.zip, r.city]
+    d.loc[j, ["lat", "lon", "street", "zip", "city", "state"]] = [r.lat, r.lon, r.street, r.zip, r.city, r.state]
 d.to_csv(DER / "destinations.csv", index=False)
 print(d.group.value_counts().to_dict(), "residents", g.Einwohner.sum(), "cases", g.exp_cases.sum())

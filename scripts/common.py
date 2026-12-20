@@ -5,17 +5,14 @@ ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 EXT = ROOT / "data" / "external"      # large public downloads (not versioned)
 DER = ROOT / "data" / "derived"
-CACHE = ROOT / "data" / "cache"       # routing responses (resumable)
 TAB = ROOT / "outputs" / "tables"
 FIG = ROOT / "outputs" / "figures"
-for p in (EXT, DER, CACHE, TAB, FIG):
+for p in (EXT, DER, TAB, FIG):
     p.mkdir(parents=True, exist_ok=True)
 
 SEED = 2026
 N_RANDOM_DRAWS = 2000
-K_NEAREST = 20                 # sites routed per cell (straight-line nearest)
-VMAX_KMH = 150.0               # speed for the lower bound on unrouted sites
-THRESHOLDS = [30, 45, 60, 90]
+THRESHOLDS = [30, 40, 45, 60, 90]
 INCIDENCE_YEARS = [2022, 2023, 2024]
 OSRM_URL = "https://router.project-osrm.org/table/v1/driving/"
 USER_AGENT = "neuro-onc-access-research/1.0 (aaron.lawsonmclean@med.uni-jena.de)"
