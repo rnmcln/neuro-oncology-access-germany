@@ -21,8 +21,12 @@ g = pd.read_csv(DER / "grid.csv.gz", dtype={"krs_ags": str, "land_code": str})
 d = pd.read_csv(DER / "destinations.csv")
 z = np.load(DER / "travel_times_full.npz", allow_pickle=False)
 TF = z["TF"].astype(np.float32)
+# matrix identity and validity checks
+assert TF.shape == (len(g), len(d)), "matrix dimensions must match grid and destinations"
 assert list(z["site_id"]) == list(d.site_id), "travel-time columns must match destinations.csv"
-assert not np.isnan(TF).any(), "complete matrix expected"
+assert np.array_equal(z["grid_id"], g.GITTER_ID_1km.values.astype(str)), "travel-time rows must match grid.csv.gz"
+assert g.GITTER_ID_1km.is_unique, "grid identifiers must be unique"
+assert np.isfinite(TF).all() and (TF >= 0).all(), "complete, finite, non-negative matrix expected"
 N, ND = TF.shape
 pop = g.Einwohner.values.astype(float)
 EC = {"20plus": g.exp_cases_20plus.values, "all": g.exp_cases.values,
@@ -139,16 +143,19 @@ for k, p in enumerate(uprov):
         a = pd.Series(pop[sole]).groupby(alt[sole]).sum().idxmax()
         ja = np.where(prov == altp[a])[0][0]
         alt_name, alt_time = d.city[ja], np.average(tj[sole], weights=pop[sole])
+        alt_id, alt_hosp = altp[a], d.name[ja]
         alt_extra = np.average(tj[sole] - t1[sole], weights=pop[sole])
     else:
         alt_name, alt_time, alt_extra = "", np.nan, np.nan
+        alt_id, alt_hosp = "", ""
     L.append({"certificate": p, "site_ids": ";".join(sid[cols]),
               "name": d.name[j] if len(cols) == 1 else "Charité – Universitätsmedizin Berlin (2 campuses)",
               "city": d.city[j], "state": d.state[j], "university": bool(uni[j]),
               "catchment_pop": pop[cat].sum(), "catchment_cases20": ec20[cat].sum(),
               "sole_provider_pop60": pop[sole].sum(), "sole_provider_cases20": ec20[sole].sum(),
               "sole_mean_time_to_alternative_min": alt_time, "sole_mean_extra_min": alt_extra,
-              "main_alternative": alt_name,
+              "main_alternative": alt_name, "main_alternative_certificate": alt_id,
+              "main_alternative_hospital": alt_hosp,
               "catchment_mean_extra_min": np.average(tj[cat] - t1[cat], weights=pop[cat]) if pop[cat].sum() else np.nan,
               "person_minutes_added_million": float((pop * (tj - t1)).sum() / 1e6),
               "sole_provider_pop60_if_5_uni_added": pop[sole1].sum()})
@@ -194,7 +201,9 @@ A2 = sparse.hstack([sparse.csr_matrix(-pat.astype(float)), sparse.identity(Q, fo
 res = milp(c, constraints=[LinearConstraint(A1, 36, 36), LinearConstraint(A2, -np.inf, 0)],
            integrality=np.r_[np.ones(K), np.zeros(Q)], bounds=Bounds(0, 1),
            options={"mip_rel_gap": 0, "time_limit": 3600})
+assert res.status == 0 and (getattr(res, "mip_gap", 0) or 0) <= 1e-9, "MILP not solved to optimality"
 xs = np.round(res.x[:K]).astype(bool)
+assert xs.sum() == 36
 covered = pop[cov[:, xs].any(1)].sum()
 opt = {"status": res.message, "mip_gap": float(getattr(res, "mip_gap", 0) or 0),
        "pct_gt60": 100 * (1 - covered / pop.sum()), "sites": sid[cidx[xs]].tolist(),

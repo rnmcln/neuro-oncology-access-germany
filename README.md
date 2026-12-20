@@ -34,20 +34,21 @@ data/derived/              grid.csv.gz, destinations.csv, travel_times_full.npz 
                            grid_cell_results.csv.gz, age_specific_rates.csv, VG250 state/district layers (EPSG:3035)
 outputs/tables/            scenario, age-group, state, district, provider, addition and benchmark tables; key_numbers.json
 outputs/figures/           Figures 1-3 (PNG, 600 dpi)
+requirements-lock.txt      exact package versions used for the published results
 legacy/                    earlier, unpublished multi-service analysis (superseded; archived as Zenodo version 1.0.0)
 ```
 
 ## Reproduce
 
 ```
-pip install -r requirements.txt
+pip install -r requirements-lock.txt   # exact versions; requirements.txt gives minimum versions
 python scripts/04_analyse.py      # all tables from the archived routed matrix (a few minutes)
 python scripts/05_figures.py
 ```
 
 Full rebuild from public sources: `python scripts/01_fetch_inputs.py && python scripts/02_prepare.py && python scripts/03_route_osrm_full.py`, then the two commands above. The public OSRM service uses current OpenStreetMap data, so a new routing run can give slightly different times from the archived matrix.
 
-`travel_times_full.npz` contains `TF` (one-way driving time in minutes, cells × sites), `SNAP` (snapping distance of each centroid, m), `DSNAP` (snapping distance of each site, m) and `site_id` (column order of `destinations.csv`). Districts follow VG250 status 1 January 2026 (401 districts; Hanau became an independent city on 1 January 2026).
+`travel_times_full.npz` contains `TF` (one-way driving time in minutes, cells × sites), `SNAP` (snapping distance of each centroid, m), `DSNAP` (snapping distance of each site, m), `site_id` (column order of `destinations.csv`) and `grid_id` (row order of `grid.csv.gz`, Zensus `GITTER_ID_1km`). `04_analyse.py` checks dimensions, row and column identity, uniqueness of grid identifiers, finiteness and non-negativity of all times, and optimal termination (zero gap) of the maximal-coverage programme before writing any output. Districts follow VG250 status 1 January 2026 (401 districts; Hanau became an independent city on 1 January 2026).
 
 ## Data sources and licences
 

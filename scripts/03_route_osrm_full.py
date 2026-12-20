@@ -20,7 +20,7 @@ CACHE = ROOT / "data" / "cache_full"
 CACHE.mkdir(parents=True, exist_ok=True)
 MAX_ELEMENTS = 9800
 
-g = pd.read_csv(DER / "grid.csv.gz", usecols=["x_mp_1km", "y_mp_1km", "lon", "lat"])
+g = pd.read_csv(DER / "grid.csv.gz", usecols=["GITTER_ID_1km", "x_mp_1km", "y_mp_1km", "lon", "lat"])
 d = pd.read_csv(DER / "destinations.csv")
 N, ND = len(g), len(d)
 BATCH = MAX_ELEMENTS // ND
@@ -77,5 +77,6 @@ if __name__ == "__main__":
             SNAP[z["cells"]] = z["snap"]
             DSNAP = z["dsnap"]
         np.savez_compressed(DER / "travel_times_full.npz", TF=TF, SNAP=SNAP, DSNAP=DSNAP,
-                            site_id=np.array(list(d.site_id), dtype="U16"))
+                            site_id=np.array(list(d.site_id), dtype="U16"),
+                            grid_id=np.array(list(g.GITTER_ID_1km), dtype="U40"))
         print("complete matrix", TF.shape, "missing", int(np.isnan(TF).sum()))

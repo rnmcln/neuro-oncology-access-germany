@@ -53,7 +53,10 @@ def raster(v):
 
 
 ext = (x0 - 500, x0 + W * 1000 - 500, y0 - 500, y0 + H * 1000 - 500)
-tb = np.digitize(g.t1_certified_min.values, [30, 45, 60, 90])
+z = np.load(DER / "travel_times_full.npz")
+assert np.array_equal(z["grid_id"], g.GITTER_ID_1km.values.astype(str))
+t1_raw = z["TF"][:, (d.group == "certified").values].min(1)      # unrounded, nearest certified site
+tb = np.digitize(t1_raw, [30, 45, 60, 90], right=True)          # categories use <= as in the analysis
 nb = np.minimum(g.n_certificates_within60.values, 2)
 cert, unc = d[d.group == "certified"], d[d.group == "uni_uncertified"]
 fig, axs = plt.subplots(1, 2, figsize=(7.2, 4.9))
@@ -70,6 +73,9 @@ for ax, R, cols, lab, ticks in [
     ax.plot(DX[cert.index[~u], 0], DX[cert.index[~u], 1], "o", ms=2.6, mfc="white", mec=DARK, mew=0.5, ls="none")
     ax.plot(DX[unc.index, 0], DX[unc.index, 1], "x", ms=3.2, mec=DARK, mew=0.8, ls="none")
     ax.set_aspect("equal"); ax.set_axis_off(); ax.set_xlim(ext[:2]); ax.set_ylim(ext[2:])
+    sx, sy = ext[0] + 20000, ext[2] + 25000                       # 100-km scale bar
+    ax.plot([sx, sx + 100000], [sy, sy], color=DARK, lw=0.8, solid_capstyle="butt")
+    ax.text(sx + 50000, sy + 9000, "100 km", ha="center", va="bottom", fontsize=6.3, color=DARK)
     cb = fig.colorbar(im, ax=ax, orientation="horizontal", fraction=0.035, pad=0.01, ticks=range(len(cols)))
     cb.ax.set_xticklabels(ticks); cb.outline.set_linewidth(0.3); cb.ax.tick_params(length=0, labelsize=6.5)
     cb.set_label(lab, fontsize=7)
@@ -95,7 +101,7 @@ def stacked(ax, labels, rows, label_segments=True, fs=6.3, thr=4.5):
     return y
 
 
-nets = [("Certified + 5 uncertified university departments", "certified_plus_uncert_uni"),
+nets = [("Current network + 5 hypothetical certifications", "certified_plus_uncert_uni"),
         ("All certified providers", "certified"),
         ("Best 36-site selection", "maxcover36"),
         ("All university departments", "university_all"),
@@ -145,7 +151,11 @@ a.spines["left"].set_visible(False)
 a.set_xlim(-0.05, 2.0); a.set_xticks([0, 0.5, 1, 1.5, 2])
 a.set_xlabel("Sole-provider population (million residents)")
 panel(a, "a", dx=-0.55, dy=1.0)
-stacked(b, slab[::-1], srows[::-1], thr=6)
+yb = stacked(b, slab[::-1], srows[::-1], thr=6)
+r0 = max(srows, key=lambda r: min(r["none"], r["one"], r["ge2"]))   # a row with all three states visible
+for txt, xc in (("None", r0["none"] / 2), ("One", r0["none"] + r0["one"] / 2),
+                ("Two or more", r0["none"] + r0["one"] + r0["ge2"] / 2)):
+    b.text(xc, yb[0] + 0.55, txt, ha="center", va="bottom", fontsize=6.5, color=DARK)
 b.set_xlabel("Residents by number of certified providers within 60 min (%)")
 panel(b, "b", dx=-0.62, dy=1.0)
 fig.subplots_adjust(left=0.16, right=0.99, bottom=0.11, top=0.96)
