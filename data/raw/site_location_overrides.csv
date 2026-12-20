@@ -1,0 +1,3 @@
+site_id,lat,lon,street,zip,city,note
+NOZ-M-049-O,48.4594503,10.2912000,Ludwig-Heilmeyer-Straße 2,89312,Günzburg,"Neurosurgical department of Ulm University at Bezirkskrankenhaus Günzburg (OncoMap address: Albert-Einstein-Allee 23, 89081 Ulm); geocoded with Nominatim 2026-12-20"
+NOZ-M-001-1-O,52.5429903,13.3466567,Augustenburger Platz 1,13353,Berlin,"Charité neurosurgery, Campus Virchow-Klinikum (OncoMap address: Charitéplatz 1, 10117 Berlin); geocoded with Nominatim 2026-12-20"

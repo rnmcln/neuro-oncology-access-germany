@@ -1,0 +1,6 @@
+site_id,name,city,street,zip,state,lat,lon,geocode_source
+UNI-HD,"Universitätsklinikum Heidelberg, Neurochirurgische Klinik",Heidelberg,Im Neuenheimer Feld 400,69120,Baden-Württemberg,49.4178232,8.6665692,Nominatim 2026-12-20
+UNI-UKE,Universitätsklinikum Hamburg-Eppendorf,Hamburg,Martinistraße 52,20246,Hamburg,53.5895877,9.9713973,Nominatim 2026-12-20
+UNI-OL,"Evangelisches Krankenhaus Oldenburg, Universitätsklinik für Neurochirurgie (Universitätsmedizin Oldenburg)",Oldenburg,Steinweg 13-17,26122,Niedersachsen,53.1426610,8.2049339,Nominatim 2026-12-20
+UNI-BI,"Evangelisches Klinikum Bethel, Universitätsklinikum OWL, Neurochirurgie",Bielefeld,Burgsteig 13,33617,Nordrhein-Westfalen,52.0139033,8.5253601,Nominatim 2026-12-20
+UNI-CB,"Carl-Thiem-Klinikum, Medizinische Universität Lausitz – Carl Thiem, Neurochirurgie",Cottbus,Thiemstraße 111,03048,Brandenburg,51.7419430,14.3200943,Nominatim 2026-12-20

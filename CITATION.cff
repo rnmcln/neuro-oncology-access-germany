@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "Road access to certified neuro-oncology centres in Germany and single-site dependency: code, routed travel times and derived data"
+version: 2.0.0
+date-released: 2026-12-20
+license: MIT
+doi: 10.5281/zenodo.25463469
+repository-code: "https://github.com/rnmcln/neuro-oncology-access-germany"
+authors:
+  - family-names: "Lawson McLean"
+    given-names: "Aaron"
+    orcid: "https://orcid.org/0000-0001-5528-6905"
+    affiliation: "Department of Neurosurgery, Jena University Hospital, Friedrich Schiller University Jena"
+  - family-names: "Senft"
+    given-names: "Christian"
+    affiliation: "Department of Neurosurgery, Jena University Hospital, Friedrich Schiller University Jena"

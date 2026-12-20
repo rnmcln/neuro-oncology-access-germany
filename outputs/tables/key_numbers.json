@@ -1,0 +1,19 @@
+{
+ "pop_total": 82706456.0,
+ "cases20_total": 7011.666666666656,
+ "casesall_total": 7382.333333333323,
+ "cases70_total": 2823.333333333324,
+ "cases70_gt60": 324.5498331273484,
+ "random36_median": 26.530535899156412,
+ "random36_p025": 21.49888171970517,
+ "random36_p975": 32.90004555388033,
+ "random36_share_worse_than_university": 0.8255,
+ "maxcover36_pct_gt60": 13.978130074875894,
+ "maxcover36_n_university": 16.0,
+ "certs_sole_gt1M": 5.0,
+ "certs_sole_gt500k": 11.0,
+ "top10_share_sole": 0.5790671250179299,
+ "snap_median_m": 75.72833251953125,
+ "snap_p99_m": 488.8522033691406,
+ "districts_gt50pct": 50.0
+}
