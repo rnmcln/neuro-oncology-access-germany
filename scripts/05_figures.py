@@ -73,7 +73,7 @@ for ax, R, cols, lab, ticks in [
     ax.plot(DX[cert.index[~u], 0], DX[cert.index[~u], 1], "o", ms=2.6, mfc="white", mec=DARK, mew=0.5, ls="none")
     ax.plot(DX[unc.index, 0], DX[unc.index, 1], "x", ms=3.2, mec=DARK, mew=0.8, ls="none")
     ax.set_aspect("equal"); ax.set_axis_off(); ax.set_xlim(ext[:2]); ax.set_ylim(ext[2:])
-    sx, sy = ext[0] + 20000, ext[2] + 25000                       # 100-km scale bar
+    sx, sy = ext[0] + 12000, ext[3] - 75000                       # 100-km scale bar, open sea area top left
     ax.plot([sx, sx + 100000], [sy, sy], color=DARK, lw=0.8, solid_capstyle="butt")
     ax.text(sx + 50000, sy + 9000, "100 km", ha="center", va="bottom", fontsize=6.3, color=DARK)
     cb = fig.colorbar(im, ax=ax, orientation="horizontal", fraction=0.035, pad=0.01, ticks=range(len(cols)))
